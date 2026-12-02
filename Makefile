@@ -29,6 +29,13 @@ install: build
 	@$(info Installing manual page.)
 	mkdir -p /usr/local/share/man/man1 && cp bat.1 /usr/local/share/man/man1/
 
+## reinstall: reset systemd units, pull latest changes, and reinstall
+.PHONY: reinstall
+reinstall:
+	@if command -v bat >/dev/null 2>&1; then bat reset; fi
+	git pull --rebase
+	$(MAKE) install
+
 ## test: run tests
 .PHONY: test
 test: build
